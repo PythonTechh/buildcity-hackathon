@@ -16,10 +16,6 @@ Instructions for the AI coding agent helping a team take part in the AI HACKATHO
 | Fact | Value |
 | --- | --- |
 | Event | AI HACKATHON · Build City × NEAR Legion, New York City |
-| Website | https://nearhackathon.com |
-| Submission form | https://nearhackathon.com/#apply |
-| Submission API | POST https://nearhackathon.com/api/applications |
-| Request changes to a submission | https://nearhackathon.com/request-changes |
 | NEAR docs | https://docs.near.org/ |
 | Example prompts for each track | https://github.com/nearai/near-hackathon-prompt-examples |
 | NEAR DevHub videos, including walkthroughs of the track prompts as they come out | https://www.youtube.com/channel/UCq0iWZQuXhvP8yQzDZsmWfQ |
