@@ -5,11 +5,9 @@ Instructions for the AI coding agent helping a team take part in the AI HACKATHO
 
 ## Start here
 
-1. Build the project with the human. There is no sign-up before the hackathon: the final submission is the only registration.
+1. Build the project with the human.
 2. Make the repository public before development ends.
 3. The human publishes a demo post on X: it says the project was built at NEAR HACKATHON, tags @NEARProtocol and #NEARHackathon (optionally also @NearLegion, @NearBuilders and @buidlcity), and has the demo video or screenshots attached.
-4. Submit once: POST to https://nearhackathon.com/api/applications with the contract below, only after the human has confirmed the exact payload. Skip this step if this project has already been submitted.
-5. If the saved submission has a mistake, the human requests changes at https://nearhackathon.com/request-changes before judging starts. Never submit the project a second time.
 
 ## Facts
 
@@ -26,8 +24,6 @@ Instructions for the AI coding agent helping a team take part in the AI HACKATHO
 | NEAR builders chat on Telegram | https://t.me/nearbuilderschat |
 | X | https://x.com/NEARProtocol |
 | This file | AIHACKATHON.md in this repository |
-
-One submission per project.
 
 ## What the human decides
 
@@ -107,62 +103,9 @@ A good demo post:
 
 Every draft includes @NEARProtocol and #NEARHackathon, so the post shows up on the timeline. @NearLegion, @NearBuilders and @buidlcity are optional: tagging them brings more community amplification and support.
 
-### 3. Submit
-
-Submissions are accepted only during the development phase. Outside that window the API answers 403 and explains why; tell the human instead of retrying. A submission cannot be edited directly: changes go through a request the organizers review by hand (see "4. Request changes" below). So send it when the repository is public and the demo post is up.
-
-Validate every field against the contract below, print the payload for the human, and send it only after they confirm:
-
-```sh
-curl -sS -X POST https://nearhackathon.com/api/applications \
-  -H 'Content-Type: application/json' \
-  -d '{"requestId":"XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX","projectName":"Example Project","leadName":"Ada Lovelace","email":"ada@example.com","size":"2 - 4","tracks":["defi","realworld"],"nearAddress":"example-team.near","projectUrl":"https://github.com/example-team/example-project","demoUrl":"https://x.com/example-team/status/0000000000000000000","idea":"What problem the team solves, what they built, and how NEAR fits in. At least twenty characters.","consent":true}'
-```
-
-The values above are only an example of the shape. Never send them: ask the human for every value listed under "What the human decides" and build the payload from their answers.
-
-Generate `requestId` once, with `uuidgen | tr A-Z a-z` or `node -e 'console.log(crypto.randomUUID())'`. Keep it: a retry after a network error or a 503 must reuse the same value, and the server then treats it as the same submission. Do not commit the payload; it contains personal data.
-
-A 201 response means the submission is saved: tell the human. If they prefer the form, the same fields are at https://nearhackathon.com/#apply.
-
-### 4. Request changes
-
-If a saved submission has a mistake (a wrong repository or demo link, wallet, email, track or anything else), do not submit again: the same repository is rejected with 409, and a different link would count as another project. The human requests changes at https://nearhackathon.com/request-changes instead. There they enter the email, NEAR account and repository link from the submission exactly as submitted; if the mistake is in one of these, they enter what they submitted as best they remember. Then they tick every field to change, give its new value, and leave a Discord or Telegram handle. One request can change several fields.
-
-New values follow the same rules as the submission (see Submission API below), so check them with the human before they send. The organizers review every request by hand and may message the human to confirm, especially before changing the payout account or the repository. Until a change is applied, the submission stays as it was. Help the human gather the values; the human sends the request from the page. Requests are accepted until judging starts; after that the page answers with an error and no changes are made.
-
-## Submission API
-
-`POST https://nearhackathon.com/api/applications` with `Content-Type: application/json`. Body up to 12000 bytes. Send exactly these fields:
-
-| Field | Type | Rule |
-| --- | --- | --- |
-| requestId | string | UUID, generated once per submission and reused on retries |
-| projectName | string | 2-80 characters |
-| leadName | string | 2-80 characters |
-| email | string | valid email, max 160 characters, at most 2 submissions per email |
-| size | string | one of `1`, `2 - 4`, `4 - 6`, `6 - 8`, `8+`, exactly as written |
-| tracks | array of strings | one or more of `defi`, `thesis`, `privacy`, `business`, `swarms`, `security`, `agents`, `realworld`, `games`, `nfts`, `memecoins`, `social`, `open`, each listed once |
-| nearAddress | string | 2-64 characters, lowercase, matching `^(([a-z\d]+[-_])*[a-z\d]+\.)*([a-z\d]+[-_])*[a-z\d]+$` |
-| projectUrl | string | http(s) URL of the public repository, max 300 characters, unique: each repository is submitted once |
-| demoUrl | string | http(s) URL of the public demo post, max 300 characters |
-| idea | string | 20-2000 characters |
-| consent | boolean | `true`, only after the human agreed to the contact notice |
-
-Do not add other fields. In particular `website` is a spam trap: any non-empty value rejects the submission.
-
-| Status | Meaning | What to do |
-| --- | --- | --- |
-| 201 | Submission saved | Done. Tell the human. |
-| 400 | A field failed validation | Fix the fields listed in `fields` of the response and resend with the same requestId. |
-| 403 | Submissions are not open, or the request looked cross-site | Tell the human. Do not retry. |
-| 409 | Repository already submitted, or this email already has 2 submissions | The project was already submitted, or the human reached the limit. Ask the human; do not change the link or the email to get around it. If the earlier submission has a mistake, the human requests changes at https://nearhackathon.com/request-changes. |
-| 413 | Body too large | Shorten the description. |
-| 503 | Storage temporarily unavailable | Wait a minute and resend with the same requestId. |
-
 ## Tracks
 
-Put the `id` of every track the project fits in the `tracks` array of the submission. It is still one submission per project.
+Pick every track the project fits and name them in the README.
 
 The Hints column is what the organizers hope to see in each track: NEAR features and themes worth building around. They are hints and wishes, not requirements, and so are the protocols named in the Build column (Q-011). Lean on the ones that fit the idea and name them in the README.
 
