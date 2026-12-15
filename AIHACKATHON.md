@@ -1,7 +1,7 @@
 <!-- AI HACKATHON AIHACKATHON.md -->
 # AI HACKATHON - AIHACKATHON.md
 
-Instructions for the AI coding agent helping a team take part in the AI HACKATHON (Build City × NEAR Legion, New York City, Tue Jan 12, 2027). Adapted from NEAR HACKATHON's HACKATHON.md: prizes, payout details and other global-competition specifics have been removed; read it again before submitting, because dates and rules may change.
+Instructions for the AI coding agent helping a team take part in the AI HACKATHON (Build City × NEAR Legion, New York City, Tue Jan 12, 2027). Read it again before submitting, because dates and rules may change.
 
 ## Start here
 
