@@ -3,7 +3,7 @@
 ## Git / Deployment
 
 - Always push code to https://github.com/PythonTechh/buildcity-hackathon (git remote: `hackathon`, set as the default upstream for `main`).
-- The other remote, `origin` (buildcity/buildcity.github.io), is only pushed when explicitly requested.
+- Never push to `origin` (buildcity/buildcity.github.io): it stays at commit `9d8a0f3` and receives no code.
 - After committing, run: `git push` (goes to the hackathon repo).
 
 ## Site
